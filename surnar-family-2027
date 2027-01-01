@@ -1,0 +1,418 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — The Surnar Family | With Love, Shivam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#070b18',
+              900: '#0d152b',
+              800: '#162244',
+            },
+            maroon: {
+              950: '#1f0610',
+              900: '#360b1c',
+              800: '#53122c',
+            },
+            gold: {
+              200: '#fae7b5',
+              300: '#f3d382',
+              400: '#e2b659',
+              500: '#c89635',
+              600: '#9e7220',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(226, 182, 89, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(83, 18, 44, 0.55), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(200, 150, 53, 0.10), transparent 50%),
+        linear-gradient(160deg, #070b18 0%, #101730 35%, #230916 70%, #070b18 100%);
+      color: #fdf7ec;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Rich Glassmorphism Wish Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 250, 240, 0.08) 0%, rgba(22, 34, 68, 0.42) 55%, rgba(54, 11, 28, 0.38) 100%);
+      border: 1px solid rgba(226, 182, 89, 0.28);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(250, 231, 181, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(243, 211, 130, 0.52);
+      box-shadow:
+        0 24px 60px -15px rgba(200, 150, 53, 0.22),
+        inset 0 1px 0 rgba(250, 231, 181, 0.32);
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(90deg, #f3d382 0%, #fff4d1 45%, #c89635 75%, #f3d382 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 211, 130, 0.75), transparent);
+    }
+
+    /* Ambient glowing bokeh / lanterns */
+    .bokeh {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -28px) scale(1.12); }
+    }
+
+    /* Floating diya / lantern icon */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.8s ease-in-out infinite;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Equalizer bars */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.22);
+    }
+
+    /* Particle & Celebration canvas */
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle floating caption fade */
+    .caption-fade {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Subtle bottom padding so floating music widget never overlaps footer */
+    body {
+      padding-bottom: 5.5rem;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold-400/30 selection:text-gold-200">
+  <!-- Ambient Lantern / Bokeh Glows -->
+  <div class="bokeh h-72 w-72 bg-gold-500/20 -top-12 -left-16"></div>
+  <div class="bokeh h-80 w-80 bg-maroon-800/45 top-1/3 -right-24" style="animation-delay: -4s;"></div>
+  <div class="bokeh h-72 w-72 bg-gold-400/15 bottom-16 left-1/4" style="animation-delay: -8s;"></div>
+
+  <!-- Golden Floating Particles + Celebration Hearts Canvas -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-white/5">
+    <div id="scrollProgress" class="h-full w-0 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-500 transition-all duration-150"></div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="sticky top-3 z-40 mx-auto max-w-5xl px-4">
+    <nav class="flex items-center justify-between rounded-full border border-gold-400/35 bg-midnight-950/75 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
+      <a href="#top" class="flex items-center gap-2.5 text-sm font-medium text-gold-300">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold-500/20 text-gold-200 ring-1 ring-gold-400/40">✦</span>
+        <span class="font-display text-lg font-semibold tracking-wider">Surnar Family</span>
+      </a>
+      <div class="hidden items-center gap-5 text-[11px] uppercase tracking-[0.2em] text-gold-200/80 md:flex">
+        <a href="#papa" class="transition hover:text-gold-300">Father</a>
+        <a href="#aai" class="transition hover:text-gold-300">Mother</a>
+        <a href="#shubhangi" class="transition hover:text-gold-300">Shubhangi</a>
+        <a href="#shital" class="transition hover:text-gold-300">Shital</a>
+        <a href="#promise" class="transition hover:text-gold-300">Blessings</a>
+      </div>
+      <button
+        id="navAudioBtn"
+        type="button"
+        class="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-500/15 px-3.5 py-1.5 text-xs font-medium text-gold-200 transition hover:bg-gold-500/30 active:scale-95"
+      >
+        <span id="navAudioIcon">▶</span>
+        <span id="navAudioLabel">Play Music</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+    <!-- HERO SECTION -->
+    <section id="top" class="flex min-h-screen flex-col items-center justify-center px-4 pt-12 pb-20 text-center">
+      <div class="mx-auto max-w-4xl">
+        <div class="float-slow mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold-400/40 bg-midnight-950/60 px-5 py-2 text-xs uppercase tracking-[0.28em] text-gold-300 backdrop-blur-md">
+          <span>✦</span>
+          <span>January 1, 2027 • The Surnar Family</span>
+          <span>✦</span>
+        </div>
+
+        <h1 class="font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl md:text-8xl">
+          Happy New Year <span class="gold-shimmer">2027</span>
+        </h1>
+
+        <p class="font-display mt-5 text-2xl italic text-gold-200 sm:text-4xl">
+          Dedicated to the Surnar Family, with all my love — Shivam
+        </p>
+
+        <div class="gold-divider mx-auto my-8 w-52 sm:w-80"></div>
+
+        <p class="mx-auto max-w-2xl text-sm leading-relaxed text-amber-50/85 sm:text-base">
+          Years pass, seasons change, and life keeps moving forward—yet one blessing remains constant: the love, warmth, and strength of this family. I am endlessly grateful to call you mine. As 2027 begins, here are a few words straight from my heart for each of you.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#wishes"
+            class="rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 px-8 py-3.5 text-sm font-semibold text-midnight-950 shadow-lg shadow-gold-500/25 transition hover:brightness-110 active:scale-95"
+          >
+            Read My Wishes ↓
+          </a>
+          <button
+            id="heroAudioBtn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border-2 border-gold-300 bg-gradient-to-r from-gold-500/30 via-maroon-800/70 to-gold-500/30 px-7 py-3.5 text-sm font-bold text-gold-200 shadow-lg shadow-gold-500/20 backdrop-blur-md transition hover:scale-105 hover:bg-maroon-900/80 active:scale-95"
+          >
+            <span>🔊</span>
+            <span>Tap to Play Song (Max Volume)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle floating scroll cue -->
+      <div class="mt-14 flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-gold-300/75">
+        <span>Scroll to read every wish</span>
+        <span class="animate-bounce text-base">↓</span>
+      </div>
+    </section>
+
+    <!-- FAMILY TRIBUTE & EMOTIONAL WISHES SECTION -->
+    <section id="wishes" class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+      <div class="reveal mb-14 text-center">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold-300">Heartfelt Tributes</p>
+        <h2 class="font-display mt-3 text-4xl font-bold text-amber-50 sm:text-6xl">
+          To My Pillars, <span class="gold-shimmer">My Home</span>
+        </h2>
+        <div class="gold-divider mx-auto mt-5 w-40"></div>
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-amber-50/80 sm:text-base">
+          Every sacrifice you have made, every quiet prayer you whispered, and every smile you shared has shaped who I am today. These words are just a small reflection of the love I carry for each of you.
+        </p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        <!-- 1. PAPA -->
+        <article id="papa" class="reveal glass-card rounded-3xl p-7 transition duration-300 sm:p-9">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-300/25 to-gold-600/25 text-2xl ring-1 ring-gold-400/40">
+                👑
+              </div>
+              <div>
+                <span class="inline-block rounded-full border border-gold-400/40 bg-gold-500/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                  Papa • Father
+                </span>
+                <h3 class="font-display mt-1.5 text-2xl font-bold uppercase tracking-wide text-amber-50 sm:text-[1.7rem]">
+                  DNYANOBA NARAYANRAO SURNAR
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="gold-divider mb-5 w-full opacity-60"></div>
+          <p class="text-sm leading-relaxed text-amber-50/90 sm:text-[15px]">
+            Dear Papa, you are the quiet strength and unshakable foundation of our entire family. You carried every responsibility on your shoulders without ever complaining, so that we could walk forward with confidence and pride. Watching your hard work, honesty, and calm resilience has been the greatest lesson of my life. As 2027 begins, I pray for your good health, endless peace, and a year where you finally get to rest, smile, and feel proud of everything you have built for us.
+          </p>
+          <p class="font-display mt-6 text-right text-lg italic text-gold-300">
+            — Happy New Year 2027, with deepest respect &amp; love, Shivam
+          </p>
+        </article>
+
+        <!-- 2. AAI / MOM -->
+        <article id="aai" class="reveal glass-card rounded-3xl p-7 transition duration-300 sm:p-9">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-300/25 to-gold-500/25 text-2xl ring-1 ring-gold-400/40">
+                🪔
+              </div>
+              <div>
+                <span class="inline-block rounded-full border border-gold-400/40 bg-gold-500/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                  Aai • Mother
+                </span>
+                <h3 class="font-display mt-1.5 text-2xl font-bold uppercase tracking-wide text-amber-50 sm:text-[1.7rem]">
+                  SUJATA DNYANOBA SURNAR
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="gold-divider mb-5 w-full opacity-60"></div>
+          <p class="text-sm leading-relaxed text-amber-50/90 sm:text-[15px]">
+            Dear Aai, no words in this world could ever repay your warmth, your patience, and the selfless love you pour into our home every single day. You understand what we feel even before we say it aloud, and your prayers are the invisible shield that keeps us safe wherever we go. In 2027, I wish you mornings filled with calm, days filled with laughter, and the absolute best of health—because you truly deserve every ounce of happiness in the universe.
+          </p>
+          <p class="font-display mt-6 text-right text-lg italic text-gold-300">
+            — Happy New Year 2027, always your loving son, Shivam
+          </p>
+        </article>
+
+        <!-- 3. SHUBHANGI -->
+        <article id="shubhangi" class="reveal glass-card rounded-3xl p-7 transition duration-300 sm:p-9">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300/25 to-maroon-800/40 text-2xl ring-1 ring-gold-400/40">
+                🌸
+              </div>
+              <div>
+                <span class="inline-block rounded-full border border-gold-400/40 bg-gold-500/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                  Younger Sister
+                </span>
+                <h3 class="font-display mt-1.5 text-2xl font-bold uppercase tracking-wide text-amber-50 sm:text-[1.7rem]">
+                  SHUBHANGI DNYANOBA SURNAR
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="gold-divider mb-5 w-full opacity-60"></div>
+          <p class="text-sm leading-relaxed text-amber-50/90 sm:text-[15px]">
+            Dear Shubhangi, having you as my younger sister is one of the sweetest gifts life has ever given me. Your kindness, your bright energy, and the way you care for everyone around you make our home feel so much warmer and livelier. Never doubt your strength or the brilliance of your dreams—I will always be cheering the loudest for you. May 2027 bring you exciting new milestones, fearless confidence, and smiles that never fade.
+          </p>
+          <p class="font-display mt-6 text-right text-lg italic text-gold-300">
+            — Happy New Year 2027, forever your proud brother, Shivam
+          </p>
+        </article>
+
+        <!-- 4. SHITAL -->
+        <article id="shital" class="reveal glass-card rounded-3xl p-7 transition duration-300 sm:p-9">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-200/25 to-rose-400/25 text-2xl ring-1 ring-gold-400/40">
+                ✨
+              </div>
+              <div>
+                <span class="inline-block rounded-full border border-gold-400/40 bg-gold-500/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                  Youngest Sister
+                </span>
+                <h3 class="font-display mt-1.5 text-2xl font-bold uppercase tracking-wide text-amber-50 sm:text-[1.7rem]">
+                  SHITAL DNYANOBA SURNAR
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="gold-divider mb-5 w-full opacity-60"></div>
+          <p class="text-sm leading-relaxed text-amber-50/90 sm:text-[15px]">
+            Dear Shital, you are the youngest star of our family—the spark that lights up every room the moment you walk in. No matter how tall you grow or how far your dreams take you, you will always be our little sister whom we protect and cherish with all our hearts. Keep dreaming big, keep laughing loudly, and never lose your pure heart. May 2027 shower you with success, wonderful memories, and endless reasons to shine.
+          </p>
+          <p class="font-display mt-6 text-right text-lg italic text-gold-300">
+            — Happy New Year 2027, with lots of love, your brother Shivam
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAMILY LETTER / CLOSING BLESSING SECTION -->
+    <section id="promise" class="mx-auto max-w-4xl px-4 py-12 sm:py-20">
+      <div class="reveal glass-card rounded-[2rem] p-8 text-center sm:p-14">
+        <div class="float-slow mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gold-500/15 text-3xl ring-1 ring-gold-400/45">
+          🤍
+        </div>
+        <p class="text-xs uppercase tracking-[0.3em] text-gold-300">Closing Blessing • 2027</p>
+        <h2 class="font-display mt-3 text-3xl font-bold text-amber-50 sm:text-5xl">
+          Together Always, <span class="gold-shimmer">The Surnar Family</span>
+        </h2>
+        <div class="gold-divider mx-auto my-6 w-44"></div>
+        <p class="mx-auto max-w-2xl text-sm leading-relaxed text-amber-50/90 sm:text-base">
+          If I could make one wish for 2027, it wouldn’t be for riches or fame—it would simply be for our family to stay healthy, peaceful, and together through every high and low. Thank you, Papa, Aai, Shubhangi, and Shital, for being my safe harbor, my greatest pride, and the reason my heart always knows its way home.
+        </p>
+        <p class="font-display mt-6 text-2xl italic text-gold-200 sm:text-3xl">
+          “No matter where life takes us, you will always be my home.”
+        </p>
+        <p class="mt-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">
+          — With Endless Love, Shivam
+        </p>
+
+        <!-- Interactive Send a Hug / New Year Blessings Button -->
+        <div class="mt-10 flex flex-col items-center gap-3">
+          <button
+            id="duaBtn"
+            type="button"
+            class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 px-8 py-4 text-sm font-bold text-midnight-950 shadow-xl shadow-gold-500/25 transition hover:scale-105 hover:brightness-110 active:scale-95"
+          >
+            <span>💛</span>
+            <span>Send a Hug / New Year Blessings</span>
+            <span>✨</span>
+          </button>
+          <p id="duaCounterText" class="min-h-[1.25rem] text-xs text-gold-200/85">
+            Tap to shower the Surnar Family with golden hearts &amp; blessings!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mx-auto max-w-5xl px-4 pb-12 pt-4 text-center text-xs text-gol
